@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김희섭 · Kim Heesup — Visual Designer (Brand) Portfolio · 토스증권 지원</title>
+<meta name="description" content="김희섭(Kim Heesup)의 브랜드 그래픽 디자인 포트폴리오 — CI·BI, 전용 서체, 픽토그램 200종, 증권 서비스 BI, 공간·모션, AI 워크플로우와 CHUCA. 토스증권 Visual Designer (Brand) 지원용 케이스 스터디 5선.">
+<meta name="theme-color" content="#0064FF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230064FF'/%3E%3Ctext x='32' y='45' font-size='36' font-weight='800' text-anchor='middle' fill='%23fff' font-family='Arial, sans-serif'%3EK%3C/text%3E%3C/svg%3E">
+<style>
+/* ============================================================
+   Pretendard + Tokens
+   ============================================================ */
+@font-face{
+  font-family:'Pretendard';
+  src:url('assets/fonts/PretendardVariable.woff2') format('woff2');
+  font-weight:45 920;
+  font-display:swap;
+}
+:root{
+  --bg:#FFFFFF;
+  --ink:#191F28;
+  --sub:#4E5968;
+  --muted:#8B95A1;
+  --line:#E5E8EB;
+  --soft:#F2F4F6;
+  --soft-2:#F7F8FA;
+  --blue:#0064FF;
+  --blue-dark:#0052D4;
+  --blue-soft:#E8F3FF;
+  --blue-tint:#DCEBFF;
+  --dark:#0B0F17;
+  --dark-2:#151B27;
+  --dark-line:rgba(255,255,255,.12);
+  --dark-sub:#9AA4B2;
+  --radius:24px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --maxw:1240px;
+  --pad:clamp(20px,4vw,48px);
+  --nav-h:64px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html.lb-open,html.lb-open body{overflow:hidden}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  font-size:16px;line-height:1.6;letter-spacing:-0.012em;
+  word-break:keep-all;overflow-wrap:anywhere;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+h1,h2,h3,h4,h5,p,dl,dd,dt,ol,ul,figure{margin:0}
+ol,ul{padding:0;list-style:none}
+::selection{background:var(--blue);color:#fff}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{width:min(var(--maxw),100% - var(--pad)*2);margin:0 auto}
+
+/* ============================================================
+   Scroll progress + nav
+   ============================================================ */
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:120;pointer-events:none}
+.progress span{display:block;height:100%;width:0;background:var(--blue);transition:width .08s linear}
+.nav{
+  position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:100;
+  background:rgba(255,255,255,.84);backdrop-filter:saturate(1.7) blur(18px);-webkit-backdrop-filter:saturate(1.7) blur(18px);
+  border-bottom:1px solid transparent;transition:border-color .3s,background .3s;
+}
+.nav.is-scrolled{border-bottom-color:var(--line)}
+.nav-inner{width:min(var(--maxw),100% - var(--pad)*2);height:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-mark{width:30px;height:30px;border-radius:9px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;letter-spacing:0;flex:0 0 auto}
+.brand-text{display:flex;align-items:baseline;gap:9px;white-space:nowrap}
+.brand-text b{font-size:17px;font-weight:800;letter-spacing:-0.03em}
+.brand-text span{font-size:12px;color:var(--muted);font-weight:500;letter-spacing:0}
+.nav-links{display:flex;align-items:center;gap:2px}
+.nav-links a{padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--sub);transition:background .2s,color .2s}
+.nav-links a:hover{background:var(--soft);color:var(--ink)}
+.nav-links a.is-active{color:var(--blue);background:var(--blue-soft)}
+.nav-cta{
+  display:inline-flex;align-items:center;gap:6px;background:var(--blue);color:#fff;
+  font-size:13.5px;font-weight:700;padding:9px 16px;border-radius:999px;white-space:nowrap;
+  transition:background .2s,transform .2s;
+}
+.nav-cta:hover{background:var(--blue-dark);transform:translateY(-1px)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-toggle{display:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.nav-toggle i{display:block;width:16px;height:1.8px;background:var(--ink);border-radius:2px;transition:transform .3s,opacity .3s}
+.nav.open .nav-toggle i:nth-child(1){transform:translateY(3.4px) rotate(45deg)}
+.nav.open .nav-toggle i:nth-child(2){transform:translateY(-3.4px) rotate(-45deg)}
+.nav-drawer{
+  position:fixed;left:0;right:0;top:var(--nav-h);z-index:99;background:#fff;border-bottom:1px solid var(--line);
+  padding:10px 20px 22px;display:none;flex-direction:column;gap:2px;
+  box-shadow:0 30px 50px -30px rgba(25,31,40,.25);
+}
+.nav-drawer a{padding:14px 12px;border-radius:14px;font-size:17px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.nav-drawer a span{font-size:12px;color:var(--muted);font-weight:600}
+.nav-drawer a:active{background:var(--soft)}
+.nav-drawer.is-open{display:flex}
+
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero{position:relative;padding:calc(var(--nav-h) + 64px) 0 0;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-bg::before{
+  content:'';position:absolute;right:-14%;top:-18%;width:min(820px,82vw);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(0,100,255,.16),rgba(0,100,255,.05) 55%,transparent 100%);
+}
+.hero-bg::after{
+  content:'';position:absolute;right:0;top:0;width:min(820px,70vw);height:640px;
+  background-image:radial-gradient(rgba(25,31,40,.10) 1px,transparent 1.3px);background-size:26px 26px;
+  -webkit-mask-image:radial-gradient(closest-side at 70% 30%,#000 20%,transparent 100%);
+  mask-image:radial-gradient(closest-side at 70% 30%,#000 20%,transparent 100%);opacity:.8;
+}
+.hero-inner{position:relative;flex:1;display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:clamp(28px,4vw,64px);align-items:start}
+.kicker{
+  display:inline-flex;align-items:center;gap:9px;padding:6px 14px 6px 7px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--sub);
+  box-shadow:0 10px 24px -18px rgba(25,31,40,.3);white-space:nowrap;max-width:100%;
+}
+.kicker-badge{background:var(--blue-soft);color:var(--blue);font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px;letter-spacing:.01em}
+.kicker b{color:var(--ink);font-weight:700}
+.hero h1{
+  margin-top:26px;font-size:clamp(38px,5.5vw,84px);font-weight:800;line-height:1.07;letter-spacing:-0.048em;color:var(--ink);
+}
+.hero h1 .line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.hero h1 .line > span{display:inline-block;transform:translateY(112%);animation:riseIn 1s var(--ease) forwards;animation-delay:var(--d,0s)}
+.hero h1 em{font-style:normal;color:var(--blue);position:relative}
+.hero h1 em::after{content:'';position:absolute;left:0;right:0;bottom:.06em;height:.085em;border-radius:999px;background:var(--blue);opacity:.22;transform-origin:left;transform:scaleX(0);animation:lineGrow .9s var(--ease) .75s forwards}
+@keyframes riseIn{to{transform:translateY(0)}}
+@keyframes lineGrow{to{transform:scaleX(1)}}
+.hero-lead{
+  margin-top:30px;max-width:640px;font-size:clamp(16px,1.32vw,19px);line-height:1.72;color:var(--sub);font-weight:500;letter-spacing:-0.015em;
+}
+.hero-lead b{color:var(--ink);font-weight:700}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:999px;font-size:15px;font-weight:700;
+  transition:transform .25s var(--ease),background .2s,border-color .2s,box-shadow .25s;white-space:nowrap;
+}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-primary:hover{background:var(--blue);transform:translateY(-2px);box-shadow:0 16px 30px -18px rgba(0,100,255,.7)}
+.btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink);transform:translateY(-2px)}
+.btn .ar{display:inline-block;transition:transform .25s var(--ease)}
+.btn:hover .ar{transform:translateY(3px)}
+.btn-ghost:hover .ar{transform:translateX(3px)}
+
+.hero-card{
+  background:#fff;border:1px solid var(--line);border-radius:28px;padding:12px 12px 20px;
+  box-shadow:0 30px 70px -45px rgba(25,31,40,.4);animation:riseIn .9s var(--ease) .25s both;
+}
+.hero-photo{position:relative;border-radius:20px;overflow:hidden;background:var(--soft);aspect-ratio:1/1.02}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:78% 14%;filter:grayscale(1) contrast(1.03)}
+.hero-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(11,15,23,.06))}
+.hero-card-body{padding:16px 8px 0}
+.hero-name{display:flex;align-items:baseline;gap:8px}
+.hero-name b{font-size:22px;font-weight:800;letter-spacing:-0.04em}
+.hero-name span{font-size:13px;color:var(--muted);font-weight:600}
+.hero-role{margin-top:4px;font-size:13.5px;font-weight:600;color:var(--sub);line-height:1.5}
+.hero-role em{font-style:normal;color:var(--blue);font-weight:700}
+.hero-now{margin-top:11px;padding-top:11px;border-top:1px solid var(--line);font-size:12.5px;color:var(--sub);line-height:1.55}
+.hero-now b{color:var(--ink);font-weight:700}
+.hero-contact{margin-top:10px;display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--sub);font-weight:500}
+.hero-contact a{transition:color .2s}
+.hero-contact a:hover{color:var(--blue)}
+
+.stats{position:relative;margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--ink);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:30px 0 36px}
+.stat{padding:0 24px;border-left:1px solid var(--line);min-width:0}
+.stat:first-child{padding-left:0;border-left:0}
+.stat-num{display:flex;align-items:baseline;gap:2px;font-size:clamp(34px,3.7vw,54px);font-weight:800;letter-spacing:-0.045em;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.stat-num .suf{font-size:.52em;font-weight:800;color:var(--blue);letter-spacing:-0.02em;margin-left:2px}
+.stat-label{margin-top:12px;font-size:14px;font-weight:700;color:var(--ink);letter-spacing:-0.02em}
+.stat-desc{margin-top:3px;font-size:12.5px;color:var(--muted);font-weight:500;line-height:1.5}
+
+/* ============================================================
+   Section primitives
+   ============================================================ */
+.section{padding-top:clamp(84px,10vw,148px);position:relative}
+.sec-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:800;letter-spacing:.14em;color:var(--blue);text-transform:uppercase}
+.sec-eyebrow::before{content:'';width:22px;height:2px;background:var(--blue);border-radius:2px}
+.sec-title{margin-top:16px;font-size:clamp(29px,3.7vw,54px);font-weight:800;line-height:1.16;letter-spacing:-0.042em}
+.sec-title em{font-style:normal;color:var(--blue)}
+.sec-desc{margin-top:18px;max-width:680px;font-size:clamp(15px,1.25vw,18px);line-height:1.7;color:var(--sub);font-weight:500}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .85s var(--ease),transform .85s var(--ease);transition-delay:var(--d,0ms)}
+.reveal.is-in{opacity:1;transform:none}
+
+/* ============================================================
+   Fit
+   ============================================================ */
+.fit-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:44px}
+.fit-card{
+  position:relative;border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px 30px;background:#fff;
+  display:flex;flex-direction:column;transition:transform .4s var(--ease),border-color .3s,box-shadow .4s var(--ease);overflow:hidden;
+}
+.fit-card::before{content:'';position:absolute;left:0;top:0;height:3px;width:100%;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.fit-card:hover{transform:translateY(-6px);border-color:#cfe2ff;box-shadow:0 28px 54px -36px rgba(0,100,255,.4)}
+.fit-card:hover::before{transform:scaleX(1)}
+.fit-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fit-no{font-size:13px;font-weight:800;color:var(--blue);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.fit-en{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.13em;text-transform:uppercase;text-align:right}
+.fit-card h3{margin-top:20px;font-size:20px;font-weight:800;letter-spacing:-0.035em;line-height:1.3}
+.fit-card p{margin-top:12px;font-size:14.5px;line-height:1.68;color:var(--sub);letter-spacing:-0.012em}
+.fit-card p b{color:var(--ink);font-weight:700}
+.fit-card .fit-icon{margin-top:auto;padding-top:22px;color:var(--blue);opacity:.9}
+
+/* ============================================================
+   Work / filters / case index
+   ============================================================ */
+.work-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.work-head .sec-desc{margin-top:16px}
+.work-toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:36px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{
+  display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  font-size:13.5px;font-weight:600;color:var(--sub);transition:background .2s,color .2s,border-color .2s,transform .2s;white-space:nowrap;
+}
+.filter:hover{background:var(--soft);color:var(--ink)}
+.filter .f-count{font-size:11px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.filter.is-active{background:var(--ink);border-color:var(--ink);color:#fff}
+.filter.is-active .f-count{color:rgba(255,255,255,.65)}
+.filter-count{font-size:13px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.case-index{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:18px}
+.case-jump{
+  border:1px solid var(--line);border-radius:18px;padding:16px 16px 15px;display:flex;flex-direction:column;gap:5px;background:#fff;
+  transition:border-color .25s,background .25s,transform .25s var(--ease),opacity .25s,box-shadow .25s;min-width:0;
+}
+.case-jump:hover{border-color:var(--blue);background:#F7FAFF;transform:translateY(-3px);box-shadow:0 18px 34px -26px rgba(0,100,255,.5)}
+.case-jump .cj-no{font-size:11.5px;font-weight:800;color:var(--blue);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.case-jump .cj-title{font-size:14.5px;font-weight:700;letter-spacing:-0.025em;line-height:1.42;color:var(--ink)}
+.case-jump .cj-cat{margin-top:auto;font-size:11.5px;color:var(--muted);font-weight:600}
+.case-jump.is-dim{opacity:.32}
+.case-jump.is-dim:hover{opacity:1}
+
+.cases{margin-top:8px}
+.case-wrap{border-top:1px solid var(--line);margin-top:72px;padding-top:64px;scroll-margin-top:84px}
+.case-wrap.is-hidden{display:none}
+.case-wrap--dark{border-top-color:transparent;padding-top:72px}
+.case-pop{animation:caseIn .55s var(--ease)}
+@keyframes caseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+.case-head{display:grid;grid-template-columns:112px minmax(0,1fr) 300px;gap:clamp(18px,2.4vw,36px);align-items:start}
+.case-no{font-size:clamp(54px,6.4vw,96px);font-weight:800;letter-spacing:-0.06em;line-height:.92;color:var(--blue-tint);font-variant-numeric:tabular-nums;user-select:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:var(--soft);color:var(--sub);font-size:12px;font-weight:700;letter-spacing:-0.005em;white-space:nowrap}
+.chip--blue{background:var(--blue-soft);color:var(--blue)}
+.chip--dot::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.case-head h3{margin-top:16px;font-size:clamp(28px,3.3vw,48px);font-weight:800;letter-spacing:-0.044em;line-height:1.16}
+.case-lead{margin-top:16px;font-size:clamp(15px,1.2vw,17.5px);line-height:1.68;color:var(--sub);font-weight:500;max-width:720px}
+.case-lead b{color:var(--ink);font-weight:700}
+.case-meta{border-top:1px solid var(--ink);padding-top:0}
+.case-meta > div{display:grid;grid-template-columns:74px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.case-meta dt{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--muted)}
+.case-meta dd{font-size:13px;font-weight:600;color:var(--ink);line-height:1.5;letter-spacing:-0.012em}
+.case-meta dd span{color:var(--sub);font-weight:500}
+
+.process{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:44px;border-top:1px solid var(--ink)}
+.step{position:relative;padding:22px 22px 4px 0}
+.step + .step{border-left:1px solid var(--line);padding-left:22px}
+.step::before{content:'';position:absolute;left:0;top:-1px;width:30px;height:3px;background:var(--blue);border-radius:0 0 3px 3px}
+.step-no{display:block;font-size:11.5px;font-weight:800;color:var(--blue);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.step h4{margin-top:6px;font-size:15.5px;font-weight:800;letter-spacing:-0.025em;line-height:1.35}
+.step p{margin-top:10px;font-size:13.5px;line-height:1.66;color:var(--sub);letter-spacing:-0.01em}
+.step p b{color:var(--ink);font-weight:700}
+.step--out p{color:var(--ink);font-weight:600}
+
+.gallery{margin-top:40px}
+.gal{display:grid;gap:14px}
+.gal-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gal-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gal-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+.shot{margin:0;position:relative;min-width:0}
+.shot-frame{
+  position:relative;border-radius:18px;overflow:hidden;background:var(--soft);cursor:zoom-in;
+  box-shadow:0 0 0 1px rgba(25,31,40,.055) inset;transition:box-shadow .3s;display:block;
+}
+.shot-frame img{display:block;width:100%;height:auto;transition:transform .7s var(--ease)}
+.shot:hover .shot-frame{box-shadow:0 0 0 1px rgba(0,100,255,.28) inset,0 22px 44px -32px rgba(0,100,255,.5)}
+.shot:hover .shot-frame img{transform:scale(1.035)}
+.zoom-badge{
+  position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.94);
+  display:grid;place-items:center;opacity:0;transform:translateY(-4px) scale(.9);transition:opacity .25s,transform .25s;pointer-events:none;
+  box-shadow:0 8px 20px rgba(11,15,23,.18);color:var(--ink);
+}
+.shot:hover .zoom-badge{opacity:1;transform:none}
+.shot figcaption{margin-top:10px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;font-weight:600;color:var(--ink);letter-spacing:-0.02em;line-height:1.45}
+.shot figcaption span{font-size:11.5px;color:var(--muted);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.shot figcaption b{font-weight:700}
+.shot figcaption p{font-weight:500;color:var(--sub);font-size:12.5px;margin-top:2px}
+
+.shot--logo .shot-frame{background:#fff;display:grid;place-items:center;padding:30px 32px;height:100%}
+.shot--logo .shot-frame img{width:100%;max-width:100%;object-fit:contain}
+.shot--fill{display:flex;flex-direction:column}
+.shot--fill .shot-frame{flex:1}
+
+/* Case 01 */
+.gal-01{grid-template-columns:repeat(12,minmax(0,1fr))}
+.gal-01 .s-main{grid-column:span 7}
+.gal-01 .s-side{grid-column:span 5;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
+.gal-01 .s-tiles{grid-column:span 12;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+
+/* Case 02 */
+.gal-02{grid-template-columns:repeat(12,minmax(0,1fr))}
+.gal-02 .s-main{grid-column:span 6}
+.gal-02 .s-side{grid-column:span 6;display:flex;flex-direction:column;gap:14px}
+.gal-02 .s-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+
+/* Case 03 */
+.gal-03{display:flex;flex-direction:column;gap:36px}
+.sub-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.sub-no{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--ink);color:#fff;font-size:11.5px;font-weight:800;transform:translateY(-1px)}
+.sub-head h5{font-size:17px;font-weight:800;letter-spacing:-0.03em}
+.sub-meta{font-size:12.5px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.sub-note{margin-top:14px;font-size:13px;color:var(--sub);font-weight:500}
+.sub-note b{color:var(--ink);font-weight:700}
+.g-mr{grid-template-columns:1.85fr 1fr 1fr;align-items:stretch}
+.g-wp{grid-template-columns:1.08fr 1.86fr .38fr .38fr;align-items:stretch}
+.g-wp .shot--mini{align-self:center}
+.g-sg{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g-fm{grid-template-columns:1.5fr 1fr 1fr .7fr;align-items:stretch}
+.archive{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 14px}
+.archive .shot-frame{aspect-ratio:4/3;display:grid;place-items:center;padding:8px;background:var(--soft-2)}
+.archive .shot-frame img{width:100%;height:100%;object-fit:contain;transition:transform .7s var(--ease)}
+.archive .shot:hover .shot-frame img{transform:scale(1.04)}
+.archive figcaption{flex-direction:column;gap:1px}
+.archive figcaption span{align-self:flex-start}
+
+/* Case 04 (dark) */
+.case--dark{background:var(--dark);color:#F2F4F6;border-radius:36px;padding:clamp(24px,4vw,60px);position:relative;overflow:hidden;scroll-margin-top:84px}
+.case--dark::before{content:'';position:absolute;right:-10%;top:-20%;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(0,100,255,.28),transparent 100%);pointer-events:none}
+.case--dark .case-head{position:relative}
+.case--dark .case-no{color:rgba(255,255,255,.14)}
+.case--dark .chip{background:rgba(255,255,255,.08);color:#D6DCE5}
+.case--dark .chip--blue{background:rgba(0,100,255,.22);color:#8FBBFF}
+.case--dark .case-lead{color:#A9B3C1}
+.case--dark .case-lead b{color:#fff}
+.case--dark .case-meta{border-top-color:#fff}
+.case--dark .case-meta > div{border-bottom-color:var(--dark-line)}
+.case--dark .case-meta dt{color:#7C8798}
+.case--dark .case-meta dd{color:#F2F4F6}
+.case--dark .case-meta dd span{color:#A9B3C1}
+.case--dark .process{border-top-color:#fff}
+.case--dark .step{border-left-color:var(--dark-line)}
+.case--dark .step + .step{border-left-color:var(--dark-line)}
+.case--dark .step h4{color:#fff}
+.case--dark .step p{color:#A9B3C1}
+.case--dark .step p b{color:#fff}
+.case--dark .step--out p{color:#fff}
+.case--dark .shot-frame{background:var(--dark-2);box-shadow:0 0 0 1px rgba(255,255,255,.09) inset}
+.case--dark .shot:hover .shot-frame{box-shadow:0 0 0 1px rgba(120,170,255,.5) inset,0 22px 44px -30px rgba(0,100,255,.6)}
+.case--dark .shot figcaption{color:#E5E8EB}
+.case--dark .shot figcaption span{color:#7C8798}
+.case--dark .zoom-badge{background:rgba(21,27,39,.9);color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.case--dark .shot--alpha .shot-frame{background:transparent;box-shadow:none}
+.gal-04{grid-template-columns:repeat(12,minmax(0,1fr));align-items:stretch}
+.gal-04 .s-motion{grid-column:span 5}
+.gal-04 .s-va{grid-column:span 7}
+.gal-04 .s-pa{grid-column:span 6}
+.gal-04 .s-vc{grid-column:span 6}
+.gal-04 .s-pb{grid-column:span 3;align-self:center}
+.gal-04 .s-pc{grid-column:span 3;align-self:center}
+.gal-04 .s-vb{grid-column:span 2;align-self:center}
+.gal-04 .s-pl{grid-column:span 4}
+
+/* Case 05 */
+.gal-05{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.85fr);gap:14px;align-items:stretch}
+.stage{
+  background:linear-gradient(165deg,#0B0F17 0%,#141C2C 55%,#0E1522 100%);border-radius:24px;padding:30px 30px 22px;
+  display:flex;flex-direction:column;align-items:center;gap:16px;position:relative;overflow:hidden;
+}
+.stage::before{content:'';position:absolute;left:50%;top:42%;width:120%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,100,255,.32),transparent 100%)}
+.stage .shot{width:min(280px,76%);position:relative}
+.stage .shot-frame{border-radius:26px;background:#000;box-shadow:0 30px 60px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.14) inset}
+.stage-cap{position:relative;font-size:12px;color:#9AA4B2;font-weight:600;text-align:center}
+.stage-cap b{color:#fff;font-weight:700}
+.chuca-side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#fff}
+.flow-card{padding:24px 22px 24px;position:relative}
+.flow-card + .flow-card{border-left:1px solid var(--line)}
+.flow-k{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.13em;color:var(--blue)}
+.flow-card h5{margin-top:12px;font-size:17px;font-weight:800;letter-spacing:-0.03em}
+.flow-tools{margin-top:10px;font-size:14px;font-weight:700;color:var(--ink);letter-spacing:-0.015em;line-height:1.55}
+.flow-card p{margin-top:8px;font-size:12.5px;color:var(--sub);line-height:1.6}
+.flow-arrow{display:none}
+.chuca-mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.chuca-badge{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:var(--blue-soft);color:var(--blue);font-size:12px;font-weight:700}
+.chuca-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--blue);animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
+
+/* ============================================================
+   Profile
+   ============================================================ */
+.prof-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px;margin-top:44px}
+.prof-card{border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px 28px;background:#fff;display:flex;flex-direction:column;min-width:0}
+.plabel{font-size:11px;font-weight:800;letter-spacing:.15em;color:var(--muted);margin-bottom:18px}
+.exp-item{padding:14px 0;border-top:1px solid var(--line)}
+.exp-item:first-of-type{border-top:0;padding-top:0}
+.exp-item .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.exp-item b{font-size:17px;font-weight:800;letter-spacing:-0.03em}
+.exp-item em{font-style:normal;font-size:12px;color:var(--blue);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.exp-item span{display:block;margin-top:4px;font-size:13.5px;color:var(--sub);line-height:1.55}
+.award-row{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}
+.award-row:first-of-type{border-top:0;padding-top:0}
+.award-row em{font-style:normal;font-size:12.5px;font-weight:800;color:var(--blue);font-variant-numeric:tabular-nums}
+.award-row b{display:block;font-size:15px;font-weight:700;letter-spacing:-0.02em}
+.award-row span{font-size:12.5px;color:var(--sub)}
+.edu{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.edu b{display:block;font-size:15px;font-weight:700;letter-spacing:-0.02em}
+.edu span{font-size:12.5px;color:var(--sub)}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{font-size:12.5px;font-weight:600;color:#333D4B;border:1px solid var(--line);border-radius:999px;padding:7px 13px;line-height:1.2;white-space:nowrap}
+.prof-note{margin-top:auto;padding-top:18px;font-size:12px;color:var(--muted)}
+
+/* ============================================================
+   Contact
+   ============================================================ */
+.contact-wrap{padding-bottom:0}
+.cta{
+  position:relative;background:var(--blue);color:#fff;border-radius:36px;padding:clamp(34px,5.4vw,76px);
+  display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end;overflow:hidden;
+}
+.cta::before{content:'';position:absolute;right:-12%;top:-55%;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.22),transparent 100%)}
+.cta::after{content:'';position:absolute;left:-8%;bottom:-60%;width:46%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.10),transparent 100%)}
+.cta > *{position:relative}
+.cta-eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;opacity:.8}
+.cta h2{margin-top:14px;font-size:clamp(28px,3.6vw,52px);font-weight:800;letter-spacing:-0.045em;line-height:1.15}
+.cta p{margin-top:18px;max-width:560px;font-size:clamp(14.5px,1.18vw,17px);line-height:1.68;font-weight:500;color:rgba(255,255,255,.88)}
+.cta-actions{display:flex;flex-direction:column;gap:10px}
+.cta-mail{display:flex;justify-content:space-between;align-items:center;background:#fff;color:var(--ink);border-radius:18px;padding:18px 20px;font-size:clamp(15px,1.25vw,18px);font-weight:800;letter-spacing:-0.03em;transition:transform .25s var(--ease),box-shadow .25s}
+.cta-mail:hover{transform:translateY(-3px);box-shadow:0 20px 36px -20px rgba(0,0,0,.35)}
+.cta-mail span{color:var(--blue);font-weight:800}
+.cta-line{display:flex;justify-content:space-between;border:1px solid rgba(255,255,255,.4);border-radius:18px;padding:15px 20px;font-size:14.5px;font-weight:700;transition:background .2s,border-color .2s}
+.cta-line:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.cta-docs{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.cta-docs a{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#fff;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.14);transition:background .2s}
+.cta-docs a:hover{background:rgba(255,255,255,.26)}
+
+/* ============================================================
+   Footer + side nav
+   ============================================================ */
+.foot{padding:34px 0 42px}
+.foot-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);font-weight:500}
+.foot-inner b{color:var(--sub);font-weight:700}
+.foot-links{display:flex;gap:16px}
+.foot-links a:hover{color:var(--blue)}
+
+.side-nav{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:80;display:none;flex-direction:column;gap:4px;align-items:flex-end}
+.side-nav a{display:flex;align-items:center;gap:8px;height:26px;padding:0 4px;border-radius:999px;color:#B9C1CA;font-size:11px;font-weight:800;letter-spacing:.04em;font-variant-numeric:tabular-nums;transition:color .25s}
+.side-nav a::before{content:'';width:6px;height:6px;border-radius:50%;background:#D6DCE3;transition:transform .25s,background .25s}
+.side-nav a span{display:none;font-size:11.5px;font-weight:700;letter-spacing:-0.01em;opacity:0;transform:translateX(6px);transition:opacity .25s,transform .25s;color:var(--sub);white-space:nowrap;background:rgba(255,255,255,.92);padding:3px 8px;border-radius:999px;border:1px solid var(--line);backdrop-filter:blur(10px)}
+.side-nav a:hover{color:var(--ink)}
+.side-nav a:hover span{display:inline-block;opacity:1;transform:none}
+.side-nav a.is-active{color:var(--blue)}
+.side-nav a.is-active::before{background:var(--blue);transform:scale(1.45)}
+@media (min-width:1760px){
+  .side-nav a span{display:inline-block}
+  .side-nav a.is-active span{opacity:1;transform:none;color:var(--blue);border-color:#cfe2ff;background:var(--blue-soft)}
+}
+
+/* ============================================================
+   Lightbox
+   ============================================================ */
+.lightbox{
+  position:fixed;inset:0;z-index:300;background:rgba(9,12,18,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(14px,3vw,40px);animation:lbIn .25s var(--ease);
+}
+.lightbox[hidden]{display:none}
+@keyframes lbIn{from{opacity:0}to{opacity:1}}
+.lb-stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;flex:1;width:100%}
+.lb-img{max-width:min(100%,1240px);max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:14px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8);background:#fff;animation:lbImg .35s var(--ease)}
+@keyframes lbImg{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.lb-bar{width:min(100%,1100px);display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:14px;color:#fff}
+.lb-cap{font-size:14px;font-weight:600;letter-spacing:-0.01em;line-height:1.5}
+.lb-cap span{display:block;font-size:12px;color:#9AA4B2;font-weight:600;margin-top:2px}
+.lb-count{font-size:12px;font-weight:700;color:#9AA4B2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lb-btn{position:absolute;z-index:2;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.18);transition:background .2s,transform .2s;backdrop-filter:blur(8px)}
+.lb-btn:hover{background:rgba(255,255,255,.22)}
+.lb-close{top:0;right:0;position:fixed;margin:16px}
+.lb-prev{left:clamp(8px,2vw,28px);top:50%;transform:translateY(-50%)}
+.lb-next{right:clamp(8px,2vw,28px);top:50%;transform:translateY(-50%)}
+.lb-prev:hover{transform:translateY(-50%) translateX(-2px)}
+.lb-next:hover{transform:translateY(-50%) translateX(2px)}
+.lb-hint{position:fixed;left:50%;top:18px;transform:translateX(-50%);font-size:11.5px;color:#8B95A1;font-weight:600;letter-spacing:.04em}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (min-width:1340px){.side-nav{display:flex}}
+@media (max-width:1100px){
+  .hero-inner{grid-template-columns:minmax(0,1fr) 260px}
+  .fit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .case-head{grid-template-columns:84px minmax(0,1fr)}
+  .case-meta{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 18px;border-top:1px solid var(--ink);margin-top:6px}
+  .case-meta > div{grid-template-columns:1fr;gap:4px;border-bottom:0;padding:12px 0 4px}
+  .process{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .prof-grid{grid-template-columns:1fr 1fr}
+  .prof-grid .prof-card:last-child{grid-column:1 / -1}
+  .case-index{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .case-jump{padding:14px 13px}
+  .case-jump .cj-title{font-size:13px}
+  .case-jump .cj-cat{display:none}
+}
+@media (max-width:920px){
+  .nav-links{display:none}
+  .nav-toggle{display:flex}
+  .nav-cta{display:none}
+  .brand-text span{display:none}
+  .hero{padding-top:calc(var(--nav-h) + 40px);min-height:0}
+  .hero-inner{grid-template-columns:1fr;gap:30px}
+  .hero-card{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;padding:12px 14px 12px 12px;border-radius:24px}
+  .hero-photo{width:96px;height:96px;aspect-ratio:auto;border-radius:18px}
+  .hero-card-body{padding:0}
+  .hero-now{margin-top:6px;padding-top:6px;border-top:0}
+  .hero-role{font-size:13px;margin-top:2px}
+  .hero-contact{display:none}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));padding:24px 0 28px;row-gap:26px}
+  .stat{padding:0 18px}
+  .stat:nth-child(3){padding-left:0;border-left:0}
+  .stat:nth-child(odd){padding-left:0;border-left:0}
+  .process{grid-template-columns:1fr;border-top:1px solid var(--ink)}
+  .step{padding:20px 0 20px 20px;border-left:2px solid var(--line);margin-left:2px}
+  .step + .step{border-left:2px solid var(--line);padding-left:20px}
+  .step::before{left:-2px;top:22px;width:3px;height:22px;border-radius:3px}
+  .step-no{margin-top:-2px}
+  .gal-01 .s-main,.gal-01 .s-side{grid-column:span 12}
+  .gal-02 .s-main,.gal-02 .s-side{grid-column:span 12}
+  .g-mr{grid-template-columns:1.4fr 1fr 1fr}
+  .g-wp{grid-template-columns:1fr 1.4fr;grid-auto-rows:auto}
+  .g-wp .shot--mini{grid-column:span 1}
+  .g-sg{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g-fm{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .archive{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .gal-04 .s-motion{grid-column:span 12}
+  .gal-04 .s-va{grid-column:span 12}
+  .gal-04 .s-pa,.gal-04 .s-vc{grid-column:span 12}
+  .gal-04 .s-pb,.gal-04 .s-pc{grid-column:span 6}
+  .gal-04 .s-vb{grid-column:span 4}
+  .gal-04 .s-pl{grid-column:span 8}
+  .gal-05{grid-template-columns:1fr}
+  .stage{padding:28px 20px 20px}
+  .stage .shot{width:min(250px,64%)}
+  .cta{grid-template-columns:1fr;align-items:start}
+  .case-index{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad)*-1);padding:2px var(--pad) 10px;gap:8px}
+  .case-jump{flex:0 0 190px;scroll-snap-align:start}
+  .case-jump .cj-cat{display:block}
+  .case-wrap{margin-top:56px;padding-top:44px}
+  .case-wrap--dark{padding-top:56px}
+  .case--dark{border-radius:28px}
+  .case-head{grid-template-columns:1fr}
+  .case-no{font-size:52px;line-height:1}
+  .case-meta{grid-template-columns:1fr;border-top:1px solid var(--ink)}
+  .case-meta > div{grid-template-columns:74px minmax(0,1fr);border-bottom:1px solid var(--line);padding:11px 0}
+  .case-meta > div:last-child{border-bottom:0}
+  .prof-grid{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr}
+  .flow-card + .flow-card{border-left:0;border-top:1px solid var(--line)}
+  .chuca-mini{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+}
+@media (max-width:600px){
+  :root{--pad:18px}
+  body{font-size:15.5px}
+  .hero h1{font-size:clamp(34px,10.4vw,46px)}
+  .hero-cta .btn{flex:1;justify-content:center}
+  .stats{gap:22px 0}
+  .stat-num{font-size:36px}
+  .stat-label{font-size:13px}
+  .stat-desc{font-size:12px}
+  .fit-grid{grid-template-columns:1fr}
+  .gal-01 .s-side{grid-template-columns:1fr 1fr}
+  .gal-01 .s-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .gal-01 .s-tiles .shot figcaption, .gal-02 .s-trio .shot figcaption{font-size:11.5px;display:block}
+  .gal-01 .s-tiles .shot figcaption span, .gal-02 .s-trio .shot figcaption span{display:block;margin-top:2px}
+  .gal-02 .s-trio{gap:10px}
+  .shot figcaption{flex-direction:column;align-items:flex-start;gap:1px}
+  .shot figcaption span{align-self:flex-start;margin-top:1px}
+  .gal-01 .s-tiles .shot figcaption, .gal-02 .s-trio .shot figcaption{font-size:11.5px;display:block}
+  .g-mr{grid-template-columns:1fr 1fr}
+  .g-mr .shot--logo{grid-column:span 2}
+  .g-mr .shot--logo .shot-frame{padding:26px}
+  .g-wp{grid-template-columns:1fr 1fr}
+  .g-wp .shot--logo{grid-column:span 2}
+  .g-wp .shot--interior{grid-column:span 2}
+  .g-sg,.g-fm,.archive{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
+  .archive{gap:18px 10px}
+  .shot figcaption{font-size:12px}
+  .shot figcaption span{font-size:11px}
+  .sub-head{gap:8px}
+  .sub-head h5{font-size:15.5px}
+  .sub-meta{font-size:11.5px;width:100%}
+  .gal-04 .s-pb,.gal-04 .s-pc{grid-column:span 6}
+  .gal-04 .s-vb{grid-column:span 5}
+  .gal-04 .s-pl{grid-column:span 7}
+  .chuca-mini{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .chuca-mini figcaption{font-size:11px}
+  .chuca-mini figcaption span{display:none}
+  .cta{border-radius:28px}
+  .cta-mail{font-size:14.5px;padding:16px 16px}
+  .lb-prev{left:6px}.lb-next{right:6px}
+  .lb-btn{width:40px;height:40px}
+  .lb-bar{flex-direction:column;align-items:flex-start;gap:4px}
+  .lb-hint{display:none}
+  .foot-inner{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-delay:0s !important;transition-duration:.001ms !important}
+  .reveal{opacity:1;transform:none}
+  .hero h1 .line > span{transform:none}
+  .hero h1 em::after{transform:scaleX(1)}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<!-- ============================ NAV ============================ -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand" aria-label="김희섭 포트폴리오 처음으로">
+      <span class="brand-mark" aria-hidden="true">K</span>
+      <span class="brand-text"><b>김희섭</b><span>Kim Heesup · Visual / Brand Director</span></span>
+    </a>
+    <nav class="nav-links" aria-label="주요 섹션">
+      <a href="#fit" data-nav="fit">Fit</a>
+      <a href="#work" data-nav="work">Cases</a>
+      <a href="#case-05" data-nav="ai" data-goto-case="case-05">AI · CHUCA</a>
+      <a href="#profile" data-nav="profile">Profile</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <a class="nav-cta" href="assets/docs/resume-kimheesup-visual-designer-brand.pdf" target="_blank" rel="noopener">이력서 PDF <span aria-hidden="true">↗</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navDrawer"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<nav class="nav-drawer" id="navDrawer" aria-label="모바일 메뉴">
+  <a href="#fit">Role Fit <span>01</span></a>
+  <a href="#work">Case Studies <span>02</span></a>
+  <a href="#case-05" data-goto-case="case-05">AI 워크플로우 · CHUCA <span>05</span></a>
+  <a href="#profile">Profile <span>03</span></a>
+  <a href="#contact">Contact <span>04</span></a>
+  <a href="assets/docs/resume-kimheesup-visual-designer-brand.pdf" target="_blank" rel="noopener">이력서 PDF 보기 <span>↗</span></a>
+</nav>
+
+<main id="top">
+
+<!-- ============================ HERO ============================ -->
+<section class="hero" aria-label="소개">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <div class="kicker anim" style="--d:.05s"><span class="kicker-badge">지원 포지션</span><span>토스증권 <b>Visual Designer (Brand)</b> · 2026.12</span></div>
+      <h1>
+        <span class="line"><span style="--d:.12s">브랜드의 <em>시각 언어</em>를</span></span>
+        <span class="line"><span style="--d:.24s">정의하고, 운영해 왔습니다.</span></span>
+      </h1>
+      <p class="hero-lead anim" style="--d:.42s">
+        CI·BI·전용 서체·픽토그램·모션을 하나의 규칙으로 묶어 온 <b>14년</b>.
+        증권 거래 서비스 BI와 금융 앱 UI 서체, 그리고 생성 AI 워크플로우까지 —
+        다양한 접점에서 같은 질문을 해왔습니다. <b>“이 브랜드는 어떤 방식으로 말하는가?”</b>
+      </p>
+      <div class="hero-cta anim" style="--d:.52s">
+        <a class="btn btn-primary" href="#work">케이스 스터디 보기 <span class="ar" aria-hidden="true">↓</span></a>
+        <a class="btn btn-ghost" href="#contact">연락처 · 이력서 <span class="ar" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <aside class="hero-card" aria-label="프로필 요약">
+      <div class="hero-photo"><img src="assets/img/profile.webp" width="290" height="307" alt="김희섭 프로필 사진"></div>
+      <div class="hero-card-body">
+        <div class="hero-name"><b>김희섭</b><span>Kim Heesup</span></div>
+        <div class="hero-role"><em>Visual / Brand Director</em><br>브랜드 그래픽 디자인 14년</div>
+        <div class="hero-now"><b>OK금융그룹</b> 마케팅 본부 디자인 팀장<br>2015.06 ~ 현재</div>
+        <div class="hero-contact">
+          <a href="mailto:heesup00@gmail.com">heesup00@gmail.com</a>
+          <a href="tel:+821064172226">010-6417-2226</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="stats" id="stats" aria-label="주요 지표">
+      <div class="stat">
+        <div class="stat-num"><span data-count="14">14</span><span class="suf">년</span></div>
+        <div class="stat-label">브랜드 그래픽 디자인</div>
+        <div class="stat-desc">OK금융그룹 · 동양그룹 (2011 ~ 2026)</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num"><span data-count="200">200</span><span class="suf">+</span></div>
+        <div class="stat-label">픽토그램 · 아이콘</div>
+        <div class="stat-desc">OK금융그룹 아이콘 시스템 · 제작 매뉴얼</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num"><span data-count="50">50</span><span class="suf">+</span></div>
+        <div class="stat-label">자체 제작 굿즈</div>
+        <div class="stat-desc">읏수저놀이터 팝업스토어 · 기획·연출 총괄</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num"><span data-count="2022">2022</span></div>
+        <div class="stat-label">Red Dot Award 본상</div>
+        <div class="stat-desc">전용 서체 ‘읏맨체’</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ FIT ============================ -->
+<section class="section" id="fit">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <span class="sec-eyebrow">01 — Role Fit</span>
+      <h2 class="sec-title">공고가 요구하는 것을,<br>이미 여러 번 <em>해왔습니다.</em></h2>
+      <p class="sec-desc">토스증권 <b>Visual Designer (Brand)</b>의 직무 기술을 기준으로, 지난 14년의 작업을 네 가지 관점에서 정리했습니다.</p>
+    </header>
+
+    <div class="fit-grid">
+      <article class="fit-card reveal" style="--d:0ms">
+        <div class="fit-top"><span class="fit-no">01</span><span class="fit-en">Visual Language</span></div>
+        <h3>시각 언어 정의·구축</h3>
+        <p>CI/BI 가이드라인·사이니지·서식 매뉴얼, <b>픽토그램 200종</b>, 전용 서체 2종, 핵심가치 모션까지 — 색·타이포·그래픽·모션을 하나의 규칙으로 정의하고 전 조직이 쓰도록 운영했습니다.</p>
+        <div class="fit-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg></div>
+      </article>
+      <article class="fit-card reveal" style="--d:80ms">
+        <div class="fit-top"><span class="fit-no">02</span><span class="fit-en">Securities &amp; Finance</span></div>
+        <h3>증권·금융 도메인</h3>
+        <p>동양증권 <b>‘MY t Radar’·‘W prestige’ BI</b>와 SIGN·서식류 매뉴얼, 그리고 금융 앱 UI에 적용된 오케이체까지 — 증권과 금융의 대고객 접점을 직접 설계했습니다.</p>
+        <div class="fit-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 5-7 4 4"/><path d="M3 21h18"/></svg></div>
+      </article>
+      <article class="fit-card reveal" style="--d:160ms">
+        <div class="fit-top"><span class="fit-no">03</span><span class="fit-en">Craft under Constraints</span></div>
+        <h3>제약 속 완성도 · 설득</h3>
+        <p>친근함(라운드)과 신뢰(고딕) 사이의 균형을 테스트로 설득하고, 계열사·제작사와 검수 프로세스로 기준을 지켰습니다. 인지도 제로에서 출발한 구단 런칭도 총괄했습니다.</p>
+        <div class="fit-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+      </article>
+      <article class="fit-card reveal" style="--d:240ms">
+        <div class="fit-top"><span class="fit-no">04</span><span class="fit-en">Leadership &amp; New Tech</span></div>
+        <h3>리딩 · AI 실험</h3>
+        <p>이미지(Midjourney·Firefly·Nano Banana)와 영상(Veo·Runway·Kling) 생성 AI를 실무에 적용하고, <b>AI 멀티에이전트 협업</b>으로 개인 프로젝트 CHUCA(출시 준비 중)를 기획·디렉팅합니다.</p>
+        <div class="fit-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ WORK ============================ -->
+<section class="section" id="work">
+  <div class="wrap">
+    <header class="sec-head work-head reveal">
+      <div>
+        <span class="sec-eyebrow">02 — Selected Case Studies</span>
+        <h2 class="sec-title">다섯 개의 <em>케이스 스터디</em></h2>
+        <p class="sec-desc">각 프로젝트를 <b>배경 → 문제 정의 → 제약과 설득 → 시각 언어·규칙 설계 → 산출물</b> 순서로 다시 정리했습니다. 이미지를 누르면 크게 볼 수 있습니다.</p>
+      </div>
+    </header>
+
+    <div class="work-toolbar reveal">
+      <div class="filters" role="tablist" aria-label="케이스 스터디 필터">
+        <button class="filter is-active" role="tab" aria-selected="true" data-filter="all">전체 <span class="f-count">5</span></button>
+        <button class="filter" role="tab" aria-selected="false" data-filter="brand">시각 언어 <span class="f-count">1</span></button>
+        <button class="filter" role="tab" aria-selected="false" data-filter="finance">증권·금융 <span class="f-count">1</span></button>
+        <button class="filter" role="tab" aria-selected="false" data-filter="type">타이포·제품 <span class="f-count">1</span></button>
+        <button class="filter" role="tab" aria-selected="false" data-filter="space">공간·모션 <span class="f-count">1</span></button>
+        <button class="filter" role="tab" aria-selected="false" data-filter="ai">AI 실험 <span class="f-count">1</span></button>
+      </div>
+      <div class="filter-count" id="filterCount" aria-live="polite">5개 케이스 표시 중</div>
+    </div>
+
+    <nav class="case-index reveal" aria-label="케이스 스터디 빠른 이동">
+      <a class="case-jump" href="#case-01" data-jump="case-01" data-cat="brand"><span class="cj-no">01</span><span class="cj-title">OK금융그룹 CI/BI · 픽토그램 200종</span><span class="cj-cat">시각 언어 · 거버넌스</span></a>
+      <a class="case-jump" href="#case-02" data-jump="case-02" data-cat="type"><span class="cj-no">02</span><span class="cj-title">오케이체 · 읏맨체 — Red Dot 2022</span><span class="cj-cat">타이포 · 제품</span></a>
+      <a class="case-jump" href="#case-03" data-jump="case-03" data-cat="finance"><span class="cj-no">03</span><span class="cj-title">동양증권 MY t Radar · W prestige BI</span><span class="cj-cat">증권 · 금융</span></a>
+      <a class="case-jump" href="#case-04" data-jump="case-04" data-cat="space"><span class="cj-no">04</span><span class="cj-title">‘다시뛰자’ 모션 · 읏수저놀이터 · 부산 배구단</span><span class="cj-cat">공간 · 모션</span></a>
+      <a class="case-jump" href="#case-05" data-jump="case-05" data-cat="ai"><span class="cj-no">05</span><span class="cj-title">AI 워크플로우 &amp; CHUCA</span><span class="cj-cat">AI 실험</span></a>
+    </nav>
+
+    <div class="cases" id="cases">
+
+      <!-- ===================== CASE 01 ===================== -->
+      <div class="case-wrap" id="case-01" data-cat="brand">
+        <article class="case">
+          <header class="case-head reveal">
+            <div class="case-no" aria-hidden="true">01</div>
+            <div class="case-title">
+              <div class="chips"><span class="chip chip--blue chip--dot">시각 언어 · 거버넌스</span><span class="chip">2015 – 2017</span><span class="chip">아이콘 현행화 진행 중</span></div>
+              <h3>OK금융그룹 CI/BI와<br>픽토그램 200종</h3>
+              <p class="case-lead">‘브랜드 통일성’을 로고 교체가 아닌 <b>규칙</b>으로 — 컬러·그래픽·사이니지 가이드, 콜럼버스의 달걀에서 출발한 픽토그램 200종, 그리고 제작물 검수 프로세스.</p>
+            </div>
+            <dl class="case-meta">
+              <div><dt>CLIENT</dt><dd>OK금융그룹</dd></div>
+              <div><dt>ROLE</dt><dd>마케팅 본부 디자인 팀장 <span>기획·디렉션·검수</span></dd></div>
+              <div><dt>PERIOD</dt><dd>CI 2015.06~ <span>· 픽토그램 2016.06–2017.05</span></dd></div>
+            </dl>
+          </header>
+
+          <ol class="process reveal">
+            <li class="step"><span class="step-no">STEP 01</span><h4>배경</h4><p>OK금융그룹의 CI 리뉴얼은 로고를 바꾸는 일에서 끝나지 않았습니다. 계열사별 BI, 서식류, 사이니지까지 같은 기준으로 묶어 그룹 전체가 하나의 브랜드로 보이게 해야 했습니다.</p></li>
+            <li class="step"><span class="step-no">STEP 02</span><h4>문제 정의</h4><p>여러 계열사와 제작사가 각기 다른 컬러와 그래픽을 쓰면 고객이 보는 브랜드는 하나가 아니게 됩니다. 기준이 없으면 매 제작물마다 판단이 달라집니다. — <b>브랜드 통일성.</b></p></li>
+            <li class="step"><span class="step-no">STEP 03</span><h4>제약 · 설득</h4><p>컬러 사용 가이드와 그래픽 사용 가이드를 제시하고, 제작 관리와 검수를 직접 진행했습니다. 사이니지 가이드는 별도로 제작해 배포했습니다. 현장의 제작자도 바로 쓸 수 있는 규칙이어야 했습니다.</p></li>
+            <li class="step"><span class="step-no">STEP 04</span><h4>시각 언어 · 규칙 설계</h4><p>과거 아프로서비스그룹의 심볼이었던 <b>‘콜럼버스의 달걀’</b> 쉐입에서 출발한 그래픽을 모티프로 발전시켜 아이콘 시스템으로 확장했습니다. 1차(2016.06–10)와 2차(2017.03–05)를 거쳐 둥근 형태·커브 라인·사람을 닮은 규칙을 정리하고 제작 매뉴얼을 수립했으며, 변형된 그래픽에 맞춘 아이콘으로 계속 현행화하고 있습니다.</p></li>
+            <li class="step step--out"><span class="step-no">STEP 05</span><h4>산출물</h4><p>OK금융그룹 CI 가이드 · 서식류 매뉴얼 · 사이니지 가이드 · <b>픽토그램 200종</b> 제작 매뉴얼 · 제작물 검수 프로세스</p></li>
+          </ol>
+
+          <div class="gallery reveal">
+            <div class="gal gal-01">
+              <figure class="shot s-main">
+                <div class="shot-frame"><img src="assets/img/c01-ci-guide.webp" width="670" height="368" loading="lazy" alt="OK금융그룹 C.I 리뉴얼 및 가이드 — CI 매뉴얼과 서식류 매뉴얼 펼침면"><span class="zoom-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div>
+                <figcaption><b>OK금융그룹 C.I 리뉴얼 및 가이드 · 서식류 매뉴얼</b><span>2015.06~</span></figcaption>
+              </figure>
+              <div class="s-side">
+                <figure class="shot">
+                  <div class="shot-frame"><img src="assets/img/c01-picto-cover.webp" width="318" height="238" loading="lazy" alt="Visual Identification Standards — Pictogram 표지"><span class="zoom-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div>
+                  <figcaption><b>Pictogram 매뉴얼 표지</b></figcaption>
+                </figure>
+                <figure class="shot">
+                  <div class="shot-frame"><img src="assets/img/c01-picto-grid.webp" width="318" height="238" loading="lazy" alt="OK금융그룹 픽토그램·아이콘 세트"><span class="zoom-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div>
+                  <figcaption><b>픽토그램·아이콘 세트</b></figcaption>
+                </figure>
+              </div>
+              <div class="s-tiles">
+                <figure class="shot"><div class="shot-frame"><img src="assets/img/c01-picto-egg.webp" width="202" height="152" loading="lazy" alt="모티프 — 콜럼버스의 달걀 쉐입"><span class="zoom-badge" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div><figcaption><b>모티프 — 달걀 쉐입</b></figcaption></figure>
+                <figure class="shot"><div class="shot-frame"><img src="assets/img/c01-picto-round.webp" width="202" height="152" loading="lazy" alt="그래픽 아이덴티티 — 둥근 형태 A·B·C"><span class="zoom-badge" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div><figcaption><b>둥근 형태 A·B·C</b></figcaption></figure>
+                <figure class="shot"><div class="shot-frame"><img src="assets/img/c01-picto-curve.webp" width="202" height="152" loading="lazy" alt="그래픽 모티프 — 커브 라인"><span class="zoom-badge" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div><figcaption><b>커브 라인</b></figcaption></figure>
+                <figure class="shot"><div class="shot-frame"><img src="assets/img/c01-picto-people.webp" width="202" height="152" loading="lazy" alt="그래픽 아이덴티티 — 둥근 형태와 사람 아이콘"><span class="zoom-badge" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div><figcaption><b>사람을 닮은 규칙</b></figcaption></figure>
+                <figure class="shot"><div class="shot-frame"><img src="assets/img/c01-picto-okbank.webp" width="202" height="152" loading="lazy" alt="OK저축은행 그래픽 아이덴티티"><span class="zoom-badge" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div><figcaption><b>OK저축은행</b></figcaption></figure>
+                <figure class="shot"><div class="shot-frame"><img src="assets/img/c01-picto-homepage.webp" width="202" height="152" loading="lazy" alt="홈페이지 아이콘 그래픽"><span class="zoom-badge" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div><figcaption><b>홈페이지 아이콘</b></figcaption></figure>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- ===================== CASE 02 ===================== -->
+      <div class="case-wrap" id="case-02" data-cat="type">
+        <article class="case">
+          <header class="case-head reveal">
+            <div class="case-no" aria-hidden="true">02</div>
+            <div class="case-title">
+              <div class="chips"><span class="chip chip--blue chip--dot">타이포 · 제품</span><span class="chip">2021 – 2023</span><span class="chip">Red Dot Award 2022 본상</span></div>
+              <h3>오케이체 · 읏맨체 —<br>브랜드의 목소리를 서체로</h3>
+              <p class="case-lead">강한·부드러운·귀여운 세 가지 목소리의 캐릭터 서체 <b>‘읏맨체’</b>(2022 Red Dot 본상), 그리고 라운드와 고딕 사이를 오간 브랜드 기본 서체 <b>‘오케이체’</b>.</p>
+            </div>
+            <dl class="case-meta">
+              <div><dt>CLIENT</dt><dd>OK금융그룹</dd></div>
+              <div><dt>ROLE</dt><dd>디자인 기획 및 디렉션</dd></div>
+              <div><dt>PERIOD</dt><dd>읏맨체 2021.06~ <span>· 오케이체 2023.10~</span></dd></div>
+            </dl>
+          </header>
+
+          <ol class="process reveal">
+            <li class="step"><span class="step-no">STEP 01</span><h4>배경</h4><p>금융 브랜드는 ‘믿음’과 ‘친근함’을 동시에 말해야 합니다. 읏맨체는 자사 캐릭터의 목소리를, 오케이체는 브랜드 서체의 리뉴얼로 — 두 질문을 타이포그래피로 풀어낸 프로젝트입니다.</p></li>
+            <li class="step"><span class="step-no">STEP 02</span><h4>문제 정의</h4><p><b>읏맨체</b> — 캐릭터가 말하는 방식은 굵기(light / regular / bold)만으로 설명되지 않았습니다. <b>오케이체</b> — 고객에게 더 친근하게 다가가면서도 금융의 신뢰감을 잃지 않는 형태가 필요했습니다.</p></li>
+            <li class="step"><span class="step-no">STEP 03</span><h4>제약 · 설득</h4><p>오케이체는 라운드 마감의 부드럽고 친근한 굴림 형태와, 신뢰감을 줄 수 있는 고딕 기본형을 나란히 테스트하며 진행했습니다. 서체 리뉴얼을 기획·제안하고 두 성격 사이의 균형을 찾아냈습니다.</p></li>
+            <li class="step"><span class="step-no">STEP 04</span><h4>시각 언어 · 규칙 설계</h4><p>읏맨체는 패밀리를 <b>강한 목소리 · 부드러운 목소리 · 귀여운 목소리</b> 세 가지로 구성하고, 자소에 캐릭터 아이콘을 넣어 타이핑의 재미를 더했습니다. 오케이체는 라운드 마감과 고딕 기본형을 결합한 서체로, 금융 앱 UI·모바일 화면에 적용되었습니다.</p></li>
+            <li class="step step--out"><span class="step-no">STEP 05</span><h4>산출물</h4><p>읏맨체 패밀리 3종 → <b>2022 Red Dot Award 본상</b> · 오케이체 → 브랜드 서체 리뉴얼 및 금융 앱 UI·모바일 화면 적용</p></li>
+          </ol>
+
+          <div class="gallery reveal">
+            <div class="gal gal-02">
+              <figure class="shot s-main">
+                <div class="shot-frame"><img src="assets/img/c02-okey-font.webp" width="747" height="704" loading="lazy" alt="오케이체 — 더 쓰기 쉽고 더 읽기 쉬운 오케이체 서체 소개와 금융 앱 UI 적용 화면"><span class="zoom-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div>
+                <figcaption><b>오케이체 — “더 쓰기 쉽고, 더 읽기 쉬운”</b><span>2023.10~</span></figcaption>
+              </figure>
+              <div class="s-side">
+                <figure class="shot">
+                  <div class="shot-frame"><img src="assets/img/c02-eutmarn-reddot.webp" width="715" height="462" loading="lazy" alt="2022 Red Dot Award 수상 페이지 — OK금융그룹 읏맨체"><span class="zoom-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div>
+                  <figcaption><b>2022 Red Dot Award — 읏맨체 수상</b><span>본상</span></figcaption>
+                </figure>
+                <div class="s-trio">
+                  <figure class="shot"><div class="shot-frame"><img src="assets/img/c02-eutmarn-a.webp" width="243" height="152" loading="lazy" alt="읏맨체 강한 목소리 시안"><span class="zoom-badge" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div><figcaption><b>강한 목소리</b></figcaption></figure>
+                  <figure class="shot"><div class="shot-frame"><img src="assets/img/c02-eutmarn-b.webp" width="243" height="152" loading="lazy" alt="읏맨체 부드러운 목소리 시안"><span class="zoom-badge" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div><figcaption><b>부드러운 목소리</b></figcaption></figure>
+                  <figure class="shot"><div class="shot-frame"><img src="assets/img/c02-eutmarn-c.webp" width="243" height="152" loading="lazy" alt="읏맨체 귀여운 목소리 시안"><span class="zoom-badge" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div><figcaption><b>귀여운 목소리</b></figcaption></figure>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- ===================== CASE 03 ===================== -->
+      <div class="case-wrap" id="case-03" data-cat="finance">
+        <article class="case">
+          <header class="case-head reveal">
+            <div class="case-no" aria-hidden="true">03</div>
+            <div class="case-title">
+              <div class="chips"><span class="chip chip--blue chip--dot">증권 · 금융</span><span class="chip">2011 – 2014</span><span class="chip">참여도 40 – 90%</span></div>
+              <h3>동양증권 ‘MY t Radar’ · ‘W prestige’ BI<br>증권 서비스의 접점을 설계하다</h3>
+              <p class="case-lead">온라인 증권거래 서비스의 BI와 프리미엄 센터의 BI — 그리고 사명 변경을 계기로 한 SIGN 체계와 서식류 매뉴얼까지. <b>증권사</b>의 대고객 접점을 직접 다룬 경험.</p>
+            </div>
+            <dl class="case-meta">
+              <div><dt>CLIENT</dt><dd>동양그룹 · 동양증권</dd></div>
+              <div><dt>ROLE</dt><dd>그룹사 마케팅본부 디자인 기획팀 <span>시각디자인 파트장</span></dd></div>
+              <div><dt>PERIOD</dt><dd>2011.05 – 2014.04 <span>· 약 3년</span></dd></div>
+            </dl>
+          </header>
+
+          <ol class="process reveal">
+            <li class="step"><span class="step-no">STEP 01</span><h4>배경</h4><p>동양그룹 마케팅본부 디자인 기획팀에서 온라인 증권거래 서비스와 프리미엄 센터의 BI, 사명 변경을 계기로 한 SIGN 매뉴얼과 서식류 매뉴얼을 맡았습니다. 증권사의 디지털·인쇄·공간 접점을 넓게 다뤘습니다.</p></li>
+            <li class="step"><span class="step-no">STEP 02</span><h4>문제 정의</h4><p><b>‘MY t Radar’</b> — 온라인 거래는 화면과 인쇄물이 모두 브랜드의 첫인상입니다. 새 서비스의 BI가 홍보물에서도 같은 인상으로 이어져야 했습니다. <b>‘W prestige’</b> — 프리미엄 센터는 로고 하나가 아니라 공간의 사이니지와 서식까지 하나의 격으로 보여야 했습니다.</p></li>
+            <li class="step"><span class="step-no">STEP 03</span><h4>제약 · 설득</h4><p>W prestige는 BI 제작 후 사이니지와 서식류 디자인·제작에 직접 참여해 공간에서의 일관성을 지켰습니다. SIGN 매뉴얼은 사명 변경을 계기로 샘플 제작과 설치 검수까지 맡아 현장의 통일성을 확보했습니다.</p></li>
+            <li class="step"><span class="step-no">STEP 04</span><h4>시각 언어 · 규칙 설계</h4><p>‘MY t Radar’는 라운드 처리된 ‘Radar’ 워드마크와 레드·그린·그레이의 조합으로, ‘W prestige’는 세리프 기반 ‘W’ 모노그램으로 프리미엄의 톤을 잡았습니다. 서식류 매뉴얼에서는 전단·서식에 쓰이는 그래픽 규칙을 정리해 봉투·쇼핑백·배너·현수막까지 확장했습니다.</p></li>
+            <li class="step step--out"><span class="step-no">STEP 05</span><h4>산출물</h4><p>‘MY t Radar’ BI(70%) + 홍보물 · ‘W prestige’ BI(90%) + 사이니지·서식류 · SIGN 매뉴얼(80%) · 서식류 그래픽 매뉴얼(40%) · 그 외 동양그룹 CI 리뉴얼·브로슈어·해외전시부스·소형가전 매뉴얼·혜화역 벤치</p></li>
+          </ol>
+
+          <div class="gallery reveal">
+            <div class="gal-03">
+
+              <section class="sub">
+                <header class="sub-head"><span class="sub-no">A</span><h5>‘MY t Radar’ B.I</h5><span class="sub-meta">동양증권 온라인 증권거래 서비스 · 2012.11 – 2013.03 · 참여도 70%</span></header>
+                <div class="gal g-mr">
+                  <figure class="shot shot--logo shot--fill">
+                    <div class="shot-frame"><img src="assets/img/c03-logo-myradar.webp" width="1300" height="208" loading="lazy" alt="동양증권 온라인 증권거래 서비스 MY t Radar BI 워드마크"><span class="zoom-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div>
+                    <figcaption><b>‘MY t Radar’ BI — 워드마크</b></figcaption>
+                  </figure>
+                  <figure class="shot">
+                    <div class="shot-frame"><img src="assets/img/c03-myradar-leaflet-a.webp" width="158" height="221" loading="lazy" alt="MY t Radar 홍보물 — 서비스 소개 인쇄물"><span class="zoom-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div>
+                    <figcaption><b>BI 적용 — 홍보물</b></figcaption>
+                  </figure>
+                  <figure class="shot">
+                    <div class="shot-frame"><img src="assets/img/c03-myradar-leaflet-b.webp" width="158" height="221" loading="lazy" alt="MY t Radar 홍보물 — 인쇄 광고"><span class="zoom-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div>
+                    <figcaption><b>BI 적용 — 인쇄 광고</b></figcaption>
+                  </figure>
+                </div>
+              </section>
+
+              <section class="sub">
+                <header class="sub-head"><span class="sub-no">B</span><h5>‘W prestige’ B.I</h5><span class="sub-meta">동양증권 프리미엄 센터 · 2012.01 – 2012.04 · 참여도 90%</span></header>
+                <div class="gal g-wp">
+                  <figure class="shot shot--logo shot--fill">
+                    <div class="shot-frame"><img src="assets/img/c03-logo-wprestige.webp" width="800" height="549" loading="lazy" alt="동양증권 프리미엄 센터 W prestige BI 로고"><span class="zoom-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div>
+                    <figcaption><b>‘W prestige’ BI — 모노그램</b></figcaption>
+                  </figure>
+                  <figure class="shot shot--interior shot--fill">
+                    <div class="shot-frame"><img src="assets/img/c03-wprestige-interior.webp" width="415" height="152" loading="lazy" alt="W prestige 프리미엄 센터 내부 사이니지"><span class="zoom-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div>
+                    <figcaption><b>프리미엄 센터 내부 사이니지</b></figcaption>
+                  </figure>
+                  <figure class="shot shot--mini">
+                    <div class="shot-frame"><img src="assets/img/c03-wprestige-bag.webp" width="124" height="148" loading="lazy" alt="W prestige 쇼핑백"><span class="zoom-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div>
+                    <figcaption><b>쇼핑백</b></figcaption>
+                  </figure>
+                  <figure class="shot shot--mini">
+                    <div class="shot-frame"><img src="assets/img/c03-wprestige-card.webp" width="115" height="113" loading="lazy" alt="W prestige 서식류"><span class="zoom-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div>
+                    <figcaption><b>서식류</b></figcaption>
+                  </figure>
+                </div>
+              </section>
+
+              <section class="sub">
+                <header class="sub-head"><span class="sub-no">C</span><h5>동양증권 SIGN 매뉴얼</h5><span class="sub-meta">2011.11 – 2012.01 · 참여도 80% · 사명 변경을 계기로 한 SIGN 체계 통일</span></header>
+                <div class="gal g-sg">
+                  <figure class="shot"><div class="shot-frame"><img src="assets/img/c03-signe-cover.webp" width="312" height="220" loading="lazy" alt="동양증권 Signage System Manual PROTO TYPE 표지"><span class="zoom-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div><figcaption><b>Signage System Manual 표지</b></figcaption></figure>
+                  <figure class="shot"><div class="shot-frame"><img src="assets/img/c03-signe-01.webp" width="313" height="221" loading="lazy" alt="SIGN 매뉴얼 — 사인 규격 및 설치 기준"><span class="zoom-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div><figcaption><b>사인 규격 · 설치 기준</b></figcaption></figure>
+                  <figure class="shot"><div class="shot-frame"><img src="assets/img/c03-signe-02.webp" width="313" height="220" loading="lazy" alt="SIGN 매뉴얼 — 사인 적용 예시"><span class="zoom-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div><figcaption><b>사인 적용 예시 I</b></figcaption></figure>
+                  <figure class="shot"><div class="shot-frame"><img src="assets/img/c03-signe-03.webp" width="313" height="221" loading="lazy" alt="SIGN 매뉴얼 — 사인 적용 예시 II"><span class="zoom-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div><figcaption><b>사인 적용 예시 II</b></figcaption></figure>
+                </div>
+              </section>
+
+              <section class="sub">
+                <header class="sub-head"><span class="sub-no">D</span><h5>동양증권 서식류 매뉴얼</h5><span class="sub-meta">2012.07 – 2013.02 · 참여도 40% · 그래픽 매뉴얼과 서식류·봉투·쇼핑백·배너·현수막 리뉴얼</span></header>
+                <div class="gal g-fm">
+                  <figure class="shot"><div class="shot-frame"><img src="assets/img/c03-forms-01.webp" width="481" height="340" loading="lazy" alt="동양증권 서식류 매뉴얼 — 그래픽 규칙과 차트 양식"><span class="zoom-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div><figcaption><b>그래픽 규칙 · 차트 양식</b></figcaption></figure>
+                  <figure class="shot"><div class="shot-frame"><img src="assets/img/c03-forms-02.webp" width="251" height="178" loading="lazy" alt="동양증권 서식류 — 봉투"><span class="zoom-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div><figcaption><b>봉투</b></figcaption></figure>
+                  <figure class="shot"><div class="shot-frame"><img src="assets/img/c03-forms-03.webp" width="251" height="177" loading="lazy" alt="동양증권 서식류 — A4 양식"><span class="zoom-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div><figcaption><b>A4 서식</b></figcaption></figure>
+                  <figure class="shot"><div class="shot-frame"><img src="assets/img/c03-forms-04.webp" width="129" height="178" loading="lazy" alt="동양증권 서식류 — 편지지"><span class="zoom-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div><figcaption><b>편지지</b></figcaption></figure>
+                </div>
+              </section>
+
+              <section class="sub">
+                <header class="sub-head"><span class="sub-no">E</span><h5>그 외 동양그룹 작업</h5><span class="sub-meta">2011 – 2014 · 동양그룹 CI 리뉴얼부터 해외전시부스·공공디자인까지</span></header>
+                <div class="archive">
+                  <figure class="shot"><div class="shot-frame"><img src="assets/img/arc-tongyang-ci.webp" width="216" height="304" loading="lazy" alt="동양그룹 CI 리뉴얼 — CI 매뉴얼 표지"><span class="zoom-badge" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div><figcaption><b>동양그룹 CI 리뉴얼</b><span>2011.09–2012.01 · 70%</span></figcaption></figure>
+                  <figure class="shot"><div class="shot-frame"><img src="assets/img/arc-tongyang-brochure.webp" width="311" height="204" loading="lazy" alt="동양그룹 브로슈어"><span class="zoom-badge" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div><figcaption><b>동양그룹 브로슈어</b><span>2011.12–2012.01 · 40%</span></figcaption></figure>
+                  <figure class="shot"><div class="shot-frame"><img src="assets/img/arc-tongyang-booth-1.webp" width="700" height="316" loading="lazy" alt="동양매직 해외전시부스 공간 그래픽 1"><span class="zoom-badge" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div><figcaption><b>동양매직 해외전시부스 I</b><span>2011.08–2014.03 · 90%</span></figcaption></figure>
+                  <figure class="shot"><div class="shot-frame"><img src="assets/img/arc-tongyang-booth-2.webp" width="700" height="284" loading="lazy" alt="동양매직 해외전시부스 공간 그래픽 2 — 캔톤페어·IFA 베를린"><span class="zoom-badge" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div><figcaption><b>동양매직 해외전시부스 II</b><span>캔톤페어 · IFA 베를린</span></figcaption></figure>
+                  <figure class="shot"><div class="shot-frame"><img src="assets/img/arc-tongyang-manual.webp" width="226" height="320" loading="lazy" alt="동양매직 소형가전 매뉴얼 — 제품군별 컬러 기준"><span class="zoom-badge" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div><figcaption><b>동양매직 소형가전 매뉴얼</b><span>2012.05–2012.08 · 40%</span></figcaption></figure>
+                  <figure class="shot"><div class="shot-frame"><img src="assets/img/arc-tongyang-bench.webp" width="657" height="297" loading="lazy" alt="동양매직 혜화역 벤치 디자인 — 2013 굿디자인 선정"><span class="zoom-badge" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div><figcaption><b>동양매직 혜화역 벤치</b><span>2013.07–2013.09 · 50%</span></figcaption></figure>
+                  <figure class="shot"><div class="shot-frame"><img src="assets/img/arc-tongyang-power.webp" width="233" height="139" loading="lazy" alt="동양파워 화력발전사업 홍보물 브로슈어"><span class="zoom-badge" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div><figcaption><b>동양파워 화력발전사업 브로슈어</b><span>2012.06–2012.07 · 40%</span></figcaption></figure>
+                  <figure class="shot"><div class="shot-frame"><img src="assets/img/arc-tongyang-fund.webp" width="188" height="405" loading="lazy" alt="동양자산운용 신규 펀드 홍보물"><span class="zoom-badge" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div><figcaption><b>동양자산운용 홍보물</b><span>2011.05–2014.04 · 40%</span></figcaption></figure>
+                </div>
+                <p class="sub-note">동양그룹 CI 리뉴얼 · 브로슈어 · 동양매직 해외전시부스(캔톤페어 · IFA 베를린) · 소형가전 매뉴얼 · <b>혜화역 벤치(2013 Good Design 공공환경 익스테리어 부문 수상)</b> · 동양파워 화력발전사업 브로슈어 · 동양자산운용 홍보물(매년 20여 종)</p>
+              </section>
+
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- ===================== CASE 04 (DARK) ===================== -->
+      <div class="case-wrap case-wrap--dark" id="case-04" data-cat="space">
+        <article class="case case--dark">
+          <header class="case-head reveal">
+            <div class="case-no" aria-hidden="true">04</div>
+            <div class="case-title">
+              <div class="chips"><span class="chip chip--blue chip--dot">공간 · 모션</span><span class="chip">2024 – 2025</span><span class="chip">기획·연출 총괄</span></div>
+              <h3>핵심가치 ‘다시뛰자’ 모션,<br>읏수저놀이터와 부산 배구단까지</h3>
+              <p class="case-lead">사내에서는 움직이는 아이콘으로, 밖에서는 팝업스토어와 프로배구단 런칭으로 — 같은 캐릭터 언어를 <b>온·오프라인 모든 접점</b>으로 확장했습니다.</p>
+            </div>
+            <dl class="case-meta">
+              <div><dt>CLIENT</dt><dd>OK금융그룹 · OK저축은행</dd></div>
+              <div><dt>ROLE</dt><dd>디자인·디렉션 <span>기획·연출·굿즈 총괄</span></dd></div>
+              <div><dt>PERIOD</dt><dd>2024.01~ <span>· 2025.01–06 · 2025.07~</span></dd></div>
+            </dl>
+          </header>
+
+          <ol class="process reveal">
+            <li class="step"><span class="step-no">STEP 01</span><h4>배경</h4><p>브랜드는 화면 밖에서도 같은 목소리로 말해야 합니다. 조직문화 핵심가치를 움직이는 아이콘으로 만들고, 대표 캐릭터 읏맨의 팝업스토어와 프로배구단 연고지 이전 런칭으로 브랜드를 직접 경험하게 했습니다.</p></li>
+            <li class="step"><span class="step-no">STEP 02</span><h4>문제 정의</h4><p><b>‘다시뛰자’</b> — 핵심가치의 의미를 구성원에게 각인시켜야 했습니다. <b>읏수저놀이터</b> — 읏맨의 첫 번째 인게이지먼트 활동이 필요했습니다. <b>부산 배구단</b> — 안산에서 부산으로 연고지를 옮기며 브랜드 인지도 제로에서 출발했습니다.</p></li>
+            <li class="step"><span class="step-no">STEP 03</span><h4>제약 · 설득</h4><p>팝업스토어는 기획·연출과 <b>50여 종 굿즈 제작</b>을 총괄해 자체 생산했습니다. 배구단은 출정식·팝업스토어·홈개막전까지 모든 대외 브랜드 접점의 디자인을 처음부터 끝까지 설계·총괄했습니다.</p></li>
+            <li class="step"><span class="step-no">STEP 04</span><h4>시각 언어 · 규칙 설계</h4><p>핵심가치의 의미를 해석해 <b>4종 아이콘</b>으로 만들고, 의미가 더 각인되도록 모션그래픽으로 제작해 스크린세이버로 사내에 배포했습니다. 같은 캐릭터 언어를 굿즈·포스터·구장·유니폼까지 오프라인의 모든 접점에 일관되게 확장했습니다.</p></li>
+            <li class="step step--out"><span class="step-no">STEP 05</span><h4>산출물</h4><p>핵심가치 4종 아이콘 + 모션 스크린세이버(사내 배포) · 읏수저놀이터 팝업스토어(굿즈 50여 종 자체 제작) · 부산 OK저축은행 읏맨 배구단 연고지 이전 브랜드 런칭</p></li>
+          </ol>
+
+          <div class="gallery reveal">
+            <div class="gal gal-04">
+              <figure class="shot s-motion">
+                <div class="shot-frame"><img src="assets/img/c04-motion-sheet.webp" width="731" height="731" loading="lazy" alt="OK금융그룹 조직문화 핵심가치 다시뛰자 아이콘과 모션그래픽"><span class="zoom-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div>
+                <figcaption><b>핵심가치 ‘다시뛰자’ — 아이콘 · 모션그래픽</b><span>2024.01~</span></figcaption>
+              </figure>
+              <figure class="shot s-va">
+                <div class="shot-frame"><img src="assets/img/c04-volley-a.webp" width="718" height="380" loading="lazy" alt="부산 OK저축은행 읏맨 배구단 경기장 브랜딩"><span class="zoom-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div>
+                <figcaption><b>부산 OK저축은행 읏맨 배구단 — 경기장</b><span>2025.07~</span></figcaption>
+              </figure>
+              <figure class="shot s-pa">
+                <div class="shot-frame"><img src="assets/img/c04-popup-a.webp" width="600" height="334" loading="lazy" alt="읏수저놀이터 팝업스토어 전경"><span class="zoom-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div>
+                <figcaption><b>읏수저놀이터 팝업스토어</b><span>2025.01–06 · 기획·연출 총괄</span></figcaption>
+              </figure>
+              <figure class="shot s-vc">
+                <div class="shot-frame"><img src="assets/img/c04-volley-c.webp" width="486" height="293" loading="lazy" alt="부산 읏맨 배구단 출정식·팝업스토어 현장"><span class="zoom-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div>
+                <figcaption><b>배구단 출정식 · 팝업스토어</b><span>대외 브랜드 접점</span></figcaption>
+              </figure>
+              <figure class="shot s-pb">
+                <div class="shot-frame"><img src="assets/img/c04-popup-b.webp" width="350" height="262" loading="lazy" alt="읏수저놀이터 팝업스토어 굿즈"><span class="zoom-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div>
+                <figcaption><b>읏수저놀이터 — 굿즈</b><span>50여 종 자체 제작</span></figcaption>
+              </figure>
+              <figure class="shot s-pc">
+                <div class="shot-frame"><img src="assets/img/c04-popup-c.webp" width="350" height="262" loading="lazy" alt="읏수저놀이터 팝업스토어 내부"><span class="zoom-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div>
+                <figcaption><b>읏수저놀이터 — 팝업</b><span>2025.01–06</span></figcaption>
+              </figure>
+              <figure class="shot s-vb">
+                <div class="shot-frame"><img src="assets/img/c04-volley-b.webp" width="233" height="291" loading="lazy" alt="부산 읏맨 배구단 런칭 포스터"><span class="zoom-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div>
+                <figcaption><b>런칭 포스터</b></figcaption>
+              </figure>
+              <figure class="shot s-pl shot--alpha">
+                <div class="shot-frame"><img src="assets/img/c04-volley-players.webp" width="390" height="423" loading="lazy" alt="부산 OK저축은행 읏맨 배구단 선수단 유니폼"><span class="zoom-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div>
+                <figcaption><b>선수단 유니폼 그래픽</b><span>인지도 제로 → 전 접점 총괄</span></figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- ===================== CASE 05 ===================== -->
+      <div class="case-wrap" id="case-05" data-cat="ai">
+        <article class="case">
+          <header class="case-head reveal">
+            <div class="case-no" aria-hidden="true">05</div>
+            <div class="case-title">
+              <div class="chips"><span class="chip chip--blue chip--dot">AI 실험</span><span class="chip">2025 – 2026</span><span class="chip">개인 프로젝트 · 출시 준비 중</span></div>
+              <h3>AI 워크플로우와<br>개인 프로젝트 CHUCA</h3>
+              <p class="case-lead">이미지·영상 생성 AI를 실무 워크플로우로 쓰고, AI 멀티에이전트 협업으로 어안 카메라 앱 <b>CHUCA</b>를 기획·디렉팅합니다. — <b>개인 프로젝트 · 출시 준비 중</b>.</p>
+            </div>
+            <dl class="case-meta">
+              <div><dt>FOCUS</dt><dd>생성 AI 워크플로우 <span>· AI 멀티에이전트 협업</span></dd></div>
+              <div><dt>PROJECT</dt><dd>CHUCA <span>어안 카메라 앱 — 개인 프로젝트 · 출시 준비 중</span></dd></div>
+              <div><dt>SCOPE</dt><dd>브랜드·UI/UX <span>· 4개 언어(한/영/일/번체) · 글로벌 밈 스티커 팩</span></dd></div>
+            </dl>
+          </header>
+
+          <ol class="process reveal">
+            <li class="step"><span class="step-no">STEP 01</span><h4>배경</h4><p>브랜드 비주얼의 제작 방식이 바뀌고 있습니다. 이미지·영상 생성 AI를 실무 워크플로우에 넣고, 같은 방식으로 개인 프로젝트 CHUCA를 처음부터 끝까지 운영해 보고 있습니다.</p></li>
+            <li class="step"><span class="step-no">STEP 02</span><h4>문제 정의</h4><p>생성 AI의 결과는 한 장의 이미지로 끝나지 않습니다. 콘셉트 → 이미지 → 모션으로 이어지는 재현 가능한 파이프라인과, 기획·디자인·개발·마케팅이 병렬로 움직이는 제작 방식이 필요했습니다.</p></li>
+            <li class="step"><span class="step-no">STEP 03</span><h4>제약 · 실행</h4><p>이미지는 Midjourney·Firefly·Nano Banana로, 영상은 Veo·Runway·Kling으로 — 브랜드 비주얼·콘셉트·모션 제작 과정에 실무 워크플로우로 적용했습니다. CHUCA는 AI 멀티에이전트 협업 워크플로우로 디자인·개발·마케팅 역할을 나눠 병렬로 운영했습니다.</p></li>
+            <li class="step"><span class="step-no">STEP 04</span><h4>시각 언어 · 규칙 설계</h4><p>CHUCA는 <b>어안(fisheye) 카메라</b>와 <b>글로벌 밈 스티커 팩</b>을 핵심 접점으로 삼았습니다. 브랜드·UI/UX·스토어 스크린샷·스티커 팩을 기획·디렉팅하고, 한국어·영어·일본어·번체 중국어 4개 언어로 앱과 스토어 문안을 설계했습니다.</p></li>
+            <li class="step step--out"><span class="step-no">STEP 05</span><h4>산출물</h4><p>이미지 생성 AI(Midjourney · Firefly · Nano Banana) · 영상 생성 AI(Veo · Runway · Kling) 실무 워크플로우 · CHUCA — 개인 프로젝트, 출시 준비 중 (4개 언어 · 글로벌 밈 스티커 팩)</p></li>
+          </ol>
+
+          <div class="gallery reveal">
+            <div class="gal gal-05">
+              <div class="stage">
+                <figure class="shot">
+                  <div class="shot-frame"><img src="assets/img/c05-chuca-ko.webp" width="644" height="1400" loading="lazy" alt="CHUCA App Store 스크린샷 — 한국어, 어안 카메라와 밈 스티커"><span class="zoom-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div>
+                </figure>
+                <div class="stage-cap"><b>CHUCA</b> App Store 스크린샷 — 한국어</div>
+              </div>
+              <div class="chuca-side">
+                <div class="flow">
+                  <div class="flow-card">
+                    <span class="flow-k">01 — IMAGE</span>
+                    <h5>이미지 생성 AI</h5>
+                    <div class="flow-tools">Midjourney<br>Firefly<br>Nano Banana</div>
+                    <p>브랜드 비주얼·콘셉트·키비주얼 제작 과정에 적용</p>
+                  </div>
+                  <div class="flow-card">
+                    <span class="flow-k">02 — VIDEO</span>
+                    <h5>영상 생성 AI</h5>
+                    <div class="flow-tools">Veo<br>Runway<br>Kling</div>
+                    <p>모션그래픽·영상 콘셉트 제작 과정에 적용</p>
+                  </div>
+                  <div class="flow-card">
+                    <span class="flow-k">03 — SYSTEM</span>
+                    <h5>AI 멀티에이전트 협업</h5>
+                    <div class="flow-tools">CHUCA<br>개인 프로젝트 · 출시 준비 중</div>
+                    <p>디자인·개발·마케팅 역할을 나눠 병렬로 운영하는 제작 워크플로우</p>
+                  </div>
+                </div>
+                <div class="chuca-mini">
+                  <figure class="shot"><div class="shot-frame"><img src="assets/img/c05-chuca-en.webp" width="506" height="1100" loading="lazy" alt="CHUCA App Store 스크린샷 — 영어"><span class="zoom-badge" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div><figcaption><b>EN</b><span>Stick it your way</span></figcaption></figure>
+                  <figure class="shot"><div class="shot-frame"><img src="assets/img/c05-chuca-ja.webp" width="506" height="1100" loading="lazy" alt="CHUCA App Store 스크린샷 — 일본어"><span class="zoom-badge" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div><figcaption><b>JA</b><span>貼るほど、自分らしく</span></figcaption></figure>
+                  <figure class="shot"><div class="shot-frame"><img src="assets/img/c05-chuca-mood.webp" width="506" height="1100" loading="lazy" alt="CHUCA App Store 스크린샷 — 한국어, 무드 컬라주"><span class="zoom-badge" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div><figcaption><b>KO</b><span>동그랗게, 더 가까이</span></figcaption></figure>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+    </div><!-- /.cases -->
+  </div>
+</section>
+
+<!-- ============================ PROFILE ============================ -->
+<section class="section" id="profile">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <span class="sec-eyebrow">03 — Profile</span>
+      <h2 class="sec-title">경력 · 수상 · <em>역량</em></h2>
+    </header>
+
+    <div class="prof-grid">
+      <div class="prof-card reveal">
+        <div class="plabel">EXPERIENCE</div>
+        <div class="exp-item">
+          <div class="row"><b>OK금융그룹</b><em>2015.06 ~ 현재</em></div>
+          <span>마케팅 본부 디자인 팀장 · 브랜드 그래픽 디자인</span>
+        </div>
+        <div class="exp-item">
+          <div class="row"><b>동양그룹</b><em>2011.05 ~ 2014.04</em></div>
+          <span>동양온라인 · 동양네트웍스 — 그룹사 마케팅본부 디자인 기획팀 시각디자인 파트장 · 브랜드 그래픽 디자인</span>
+        </div>
+        <div class="exp-item">
+          <div class="row"><b>브랜드 그래픽 디자인</b><em>14년</em></div>
+          <span>CI·BI · 전용 서체 · 픽토그램 · 모션 · 공간 브랜딩 · AI 워크플로우</span>
+        </div>
+      </div>
+
+      <div class="prof-card reveal" style="--d:80ms">
+        <div class="plabel">EDUCATION &amp; AWARDS</div>
+        <div class="award-row"><em>2022</em><div><b>Red Dot Award 본상</b><span>전용 서체 ‘읏맨체’</span></div></div>
+        <div class="award-row"><em>2013</em><div><b>Good Design Selection</b><span>혜화역 벤치 — 공공환경 익스테리어 부문</span></div></div>
+        <div class="edu"><b>단국대학교 시각디자인학과</b><span>졸업 · 2009</span></div>
+      </div>
+
+      <div class="prof-card reveal" style="--d:160ms">
+        <div class="plabel">CAPABILITIES</div>
+        <div class="tags">
+          <span class="tag">브랜드 아이덴티티</span>
+          <span class="tag">CI·BI 거버넌스</span>
+          <span class="tag">전용 서체</span>
+          <span class="tag">아이콘·픽토그램</span>
+          <span class="tag">타이포그래피</span>
+          <span class="tag">모션그래픽</span>
+          <span class="tag">공간·팝업 브랜딩</span>
+          <span class="tag">인쇄·제작 감리</span>
+          <span class="tag">프로젝트 리딩</span>
+          <span class="tag">AI 워크플로우</span>
+        </div>
+        <div class="prof-note">모든 수치와 프로젝트는 본인 포트폴리오 원본에 근거합니다.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CONTACT ============================ -->
+<section class="section contact-wrap" id="contact">
+  <div class="wrap">
+    <div class="cta reveal">
+      <div class="cta-copy">
+        <span class="cta-eyebrow">04 — CONTACT</span>
+        <h2>토스증권의 시각 언어를<br>함께 정의하고 싶습니다.</h2>
+        <p>증권 서비스 BI와 금융 앱 UI 서체를 직접 만들어 본 경험으로, 토스증권만의 시각 언어를 더 선명하게 만드는 데 기여하겠습니다.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="cta-mail" href="mailto:heesup00@gmail.com">heesup00@gmail.com <span aria-hidden="true">→</span></a>
+        <a class="cta-line" href="tel:+821064172226">010-6417-2226 <span aria-hidden="true">↗</span></a>
+        <div class="cta-docs">
+          <a href="assets/docs/resume-kimheesup-visual-designer-brand.pdf" target="_blank" rel="noopener">이력서 PDF</a>
+          <a href="assets/docs/summary-kimheesup-portfolio.pdf" target="_blank" rel="noopener">포트폴리오 요약 PDF</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <span>© 2026 <b>김희섭 · Kim Heesup</b> — 토스증권 Visual Designer (Brand) 지원 포트폴리오</span>
+    <div class="foot-links">
+      <a href="#top">맨 위로 ↑</a>
+      <a href="mailto:heesup00@gmail.com">Email</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================ SIDE NAV ============================ -->
+<aside class="side-nav" id="sideNav" aria-label="케이스 스터디 위치">
+  <a href="#case-01" data-side="case-01"><span>01 · CI/BI · 픽토그램</span>01</a>
+  <a href="#case-02" data-side="case-02"><span>02 · 서체</span>02</a>
+  <a href="#case-03" data-side="case-03"><span>03 · 증권 BI</span>03</a>
+  <a href="#case-04" data-side="case-04"><span>04 · 공간·모션</span>04</a>
+  <a href="#case-05" data-side="case-05"><span>05 · AI · CHUCA</span>05</a>
+</aside>
+
+<!-- ============================ LIGHTBOX ============================ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 확대 보기" hidden>
+  <span class="lb-hint">ESC 또는 바깥 클릭으로 닫기</span>
+  <button class="lb-btn lb-close" id="lbClose" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="이전 이미지"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="다음 이미지"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="lb-stage"><img class="lb-img" id="lbImg" alt=""></div>
+  <div class="lb-bar">
+    <div class="lb-cap" id="lbCap"></div>
+    <div class="lb-count" id="lbCount"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(s,c){ return (c||document).querySelector(s); };
+  var $$ = function(s,c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- progress + nav shadow ---------- */
+  var progressBar = $('#progressBar');
+  var nav = $('#nav');
+  var ticking = false;
+  function onScroll(){
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    progressBar.style.width = (p * 100).toFixed(2) + '%';
+    nav.classList.toggle('is-scrolled', window.scrollY > 8);
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+  onScroll();
+
+  /* ---------- mobile drawer ---------- */
+  var navToggle = $('#navToggle');
+  var navDrawer = $('#navDrawer');
+  function closeDrawer(){ nav.classList.remove('open'); navDrawer.classList.remove('is-open'); navToggle.setAttribute('aria-expanded','false'); navToggle.setAttribute('aria-label','메뉴 열기'); }
+  function toggleDrawer(force){
+    var open = typeof force === 'boolean' ? force : !nav.classList.contains('open');
+    nav.classList.toggle('open', open);
+    navDrawer.classList.toggle('is-open', open);
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+  }
+  navToggle.addEventListener('click', function(){ toggleDrawer(); });
+  navDrawer.addEventListener('click', function(e){ if(e.target.closest('a')) closeDrawer(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeDrawer(); });
+
+  /* ---------- reveal on scroll ---------- */
+  var revealEls = $$('.reveal');
+  if('IntersectionObserver' in window && !reduced){
+    var ro = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('is-in'); ro.unobserve(en.target); } });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:.08});
+    revealEls.forEach(function(el){ ro.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('is-in'); });
+  }
+
+  /* ---------- count-up ---------- */
+  var counters = $$('.stat-num [data-count]');
+  function animateCount(el){
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    if(isNaN(target)) return;
+    if(reduced){ el.textContent = String(target); return; }
+    var dur = 1500, t0 = null;
+    function tick(ts){
+      if(!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0)/dur);
+      var eased = 1 - Math.pow(1 - p, 4);
+      el.textContent = String(Math.round(target * eased));
+      if(p < 1) requestAnimationFrame(tick);
+      else el.textContent = String(target);
+    }
+    el.textContent = '0';
+    requestAnimationFrame(tick);
+  }
+  var stats = $('#stats');
+  var counted = false;
+  function runCounters(){ if(counted) return; counted = true; counters.forEach(animateCount); }
+  if('IntersectionObserver' in window){
+    var co = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ runCounters(); co.disconnect(); } });
+    }, {threshold:.25});
+    co.observe(stats);
+  } else { runCounters(); }
+
+  /* ---------- nav active state ---------- */
+  var navLinks = $$('.nav-links a');
+  var sectionIds = ['fit','work','profile','contact'];
+  function setNavActive(id){
+    navLinks.forEach(function(a){
+      var is = a.getAttribute('data-nav') === id;
+      if(is) a.classList.add('is-active'); else a.classList.remove('is-active');
+    });
+  }
+  if('IntersectionObserver' in window){
+    var so = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting) setNavActive(en.target.id); });
+    }, {rootMargin:'-42% 0px -52% 0px', threshold:0});
+    sectionIds.forEach(function(id){ var el = document.getElementById(id); if(el) so.observe(el); });
+  }
+
+  /* ---------- filter ---------- */
+  var filters = $$('.filter');
+  var caseWraps = $$('.case-wrap');
+  var filterCount = $('#filterCount');
+  var currentFilter = 'all';
+  function applyFilter(cat, fromUser){
+    currentFilter = cat;
+    filters.forEach(function(b){
+      var is = b.getAttribute('data-filter') === cat;
+      b.classList.toggle('is-active', is);
+      b.setAttribute('aria-selected', is ? 'true' : 'false');
+    });
+    var shown = 0;
+    caseWraps.forEach(function(w){
+      var match = (cat === 'all') || (w.getAttribute('data-cat') === cat);
+      w.classList.toggle('is-hidden', !match);
+      if(match){
+        shown++;
+        w.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('is-in'); });
+        if(fromUser && !reduced){
+          w.classList.remove('case-pop');
+          void w.offsetWidth;
+          w.classList.add('case-pop');
+        }
+      }
+    });
+    $$('.case-jump').forEach(function(j){ j.classList.toggle('is-dim', cat !== 'all' && j.getAttribute('data-cat') !== cat); });
+    filterCount.textContent = shown + '개 케이스 표시 중';
+  }
+  filters.forEach(function(b){
+    b.addEventListener('click', function(){ applyFilter(b.getAttribute('data-filter'), true); });
+  });
+
+  /* ---------- quick jump (case index + nav + side nav + drawer) ---------- */
+  function gotoCase(id){
+    var w = document.getElementById(id);
+    if(!w) return;
+    if(w.classList.contains('is-hidden')) applyFilter('all', false);
+    w.scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block:'start'});
+  }
+  $$('[data-jump]').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); closeDrawer(); gotoCase(a.getAttribute('data-jump')); });
+  });
+  $$('[data-goto-case]').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); closeDrawer(); gotoCase(a.getAttribute('data-goto-case')); });
+  });
+  $$('#sideNav a').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); gotoCase(a.getAttribute('data-side')); });
+  });
+
+  /* ---------- side nav active case ---------- */
+  var sideLinks = $$('#sideNav a');
+  if('IntersectionObserver' in window){
+    var coIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var id = en.target.id;
+          var w = en.target;
+          if(w.classList.contains('is-hidden')) return;
+          sideLinks.forEach(function(a){ a.classList.toggle('is-active', a.getAttribute('data-side') === id); });
+          if(id === 'case-05') setNavActive('ai');
+          else setNavActive('work');
+        }
+      });
+    }, {rootMargin:'-45% 0px -45% 0px', threshold:0});
+    caseWraps.forEach(function(w){ coIO.observe(w); });
+  }
+
+  /* ---------- lightbox ---------- */
+  var lb = $('#lightbox'), lbImg = $('#lbImg'), lbCap = $('#lbCap'), lbCount = $('#lbCount');
+  var lbClose = $('#lbClose'), lbPrev = $('#lbPrev'), lbNext = $('#lbNext');
+  var lbList = [], lbIndex = 0, lastFocus = null;
+  function visibleShots(){
+    return $$('.shot').filter(function(f){
+      var w = f.closest('.case-wrap');
+      return !w || !w.classList.contains('is-hidden');
+    });
+  }
+  function renderLB(){
+    var f = lbList[lbIndex];
+    if(!f) return;
+    var img = f.querySelector('img');
+    var cap = f.querySelector('figcaption');
+    lbImg.src = img.getAttribute('src');
+    lbImg.alt = img.getAttribute('alt') || '';
+    var capHTML = '';
+    if(cap){
+      var b = cap.querySelector('b');
+      var sp = cap.querySelector('span');
+      capHTML = (b ? b.textContent : cap.textContent) + (sp ? '<span>' + sp.textContent + '</span>' : '');
+    }
+    lbCap.innerHTML = capHTML;
+    lbCount.textContent = (lbIndex+1) + ' / ' + lbList.length;
+    var multi = lbList.length > 1;
+    lbPrev.style.display = multi ? '' : 'none';
+    lbNext.style.display = multi ? '' : 'none';
+  }
+  function openLB(figure){
+    lastFocus = document.activeElement;
+    lbList = visibleShots();
+    lbIndex = Math.max(0, lbList.indexOf(figure));
+    renderLB();
+    lb.hidden = false;
+    document.documentElement.classList.add('lb-open');
+    lbClose.focus();
+  }
+  function closeLB(){
+    lb.hidden = true;
+    document.documentElement.classList.remove('lb-open');
+    lbImg.src = '';
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function stepLB(d){
+    if(lbList.length < 2) return;
+    lbIndex = (lbIndex + d + lbList.length) % lbList.length;
+    renderLB();
+  }
+  $$('.shot').forEach(function(f){
+    var frame = f.querySelector('.shot-frame');
+    if(!frame) return;
+    f.setAttribute('role','button');
+    f.setAttribute('tabindex','0');
+    var b = f.querySelector('figcaption b');
+    var label = '이미지 확대 보기' + (b ? ': ' + b.textContent : '');
+    f.setAttribute('aria-label', label);
+    frame.addEventListener('click', function(e){ e.stopPropagation(); openLB(f); });
+    f.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openLB(f); } });
+  });
+  lbClose.addEventListener('click', closeLB);
+  lbPrev.addEventListener('click', function(e){ e.stopPropagation(); stepLB(-1); });
+  lbNext.addEventListener('click', function(e){ e.stopPropagation(); stepLB(1); });
+  lb.addEventListener('click', function(e){ if(e.target === lb || e.target.classList.contains('lb-stage')) closeLB(); });
+  document.addEventListener('keydown', function(e){
+    if(lb.hidden) return;
+    if(e.key === 'Escape'){ e.preventDefault(); closeLB(); }
+    else if(e.key === 'ArrowLeft'){ e.preventDefault(); stepLB(-1); }
+    else if(e.key === 'ArrowRight'){ e.preventDefault(); stepLB(1); }
+  });
+})();
+</script>
+</body>
+</html>
